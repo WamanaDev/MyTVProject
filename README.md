@@ -27,19 +27,22 @@ O Player escuta mudanças em tempo real (via Supabase Realtime) e atualiza a pla
 
 ## ✨ Funcionalidades
 
-- 📺 Reprodução de imagens e vídeos em tela cheia
-- 🔄 Sincronização automática com o dashboard (tempo real)
-- 🌐 Download e cache local dos conteúdos
-- 🔁 Reprodução contínua da playlist
-- 📡 Comunicação com a API do sistema
+- 📺 Reprodução de imagens, vídeos e PDFs em tela cheia
+- 🔄 Sincronização automática com o dashboard via Supabase Realtime (`playlist_items` e `screens`)
+- 🔗 Pareamento da TV por código de 6 caracteres
+- 🕒 Overlays e telas cheias de hora, clima e notícias (RSS), com catálogo de estilos e 46 templates
+- 🚨 Alerta de emergência em tela cheia, por cima de qualquer conteúdo
+- 🌐 Download e cache local dos conteúdos, reprodução contínua da playlist
 
 ---
 
 ## 🛠️ Tecnologias
 
-- **Kotlin**
-- **Android SDK**
-- **APIs REST** (comunicação com o backend NestJS)
+- **Expo / React Native** (TypeScript), com build Android via `expo-dev-client`
+- **Supabase JS** (Realtime e leitura das playlists)
+- expo-av / react-native-video, react-native-pdf, expo-file-system
+- Legend State (estado), expo-secure-store (token da tela)
+- three.js / expo-gl (templates animados)
 
 ---
 
@@ -47,16 +50,18 @@ O Player escuta mudanças em tempo real (via Supabase Realtime) e atualiza a pla
 
 ### Pré-requisitos
 ```
-Android Studio
-Dispositivo ou emulador Android TV
+Node.js 20+
+Android Studio com emulador Android TV, ou um dispositivo Android
 ```
 
 ### Passos
 ```bash
 git clone https://github.com/WamanaDev/Midia-Indoor-APP.git
+cd Midia-Indoor-APP
+npm install
+cp .env.example .env   # EXPO_PUBLIC_SUPABASE_URL e EXPO_PUBLIC_SUPABASE_ANON_KEY
+npm run android
 ```
-
-Abra o projeto no Android Studio, configure a URL da API no arquivo de configuração e rode em um emulador Android TV ou dispositivo físico.
 
 ---
 
